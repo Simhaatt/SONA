@@ -1,13 +1,15 @@
 # SONA: Self-supervised Online Neural Audio engine
 
-SONA removes background noise from recorded speech: fans, traffic, babble, typing and machines. A compact learned model (a 722,209-parameter GTCRN) predicts how much of each frequency band to keep. It runs about 10× faster than real time on one laptop CPU core, and the whole system works offline.
+SONA removes background noise from recorded speech, including fans, traffic, babble, typing, and machines. A compact learned model (GTCRN with 722,209 parameters) predicts how much of each frequency band to retain. It runs approximately 10× faster than real time on a single laptop CPU core, with the entire system operating offline.
 
 Final-year project, Department of Electrical and Electronics Engineering, Sri Sivasubramaniya Nadar College of Engineering, Chennai.
-Team: A. Rohit Daniel, Simhaa T. T., Vijayaraghavan A. · Supervisor: Dr. G. R. Venkatakrishnan.
-Phase I (this repository) is the software system and its evaluation. Phase II moves the same model onto an embedded live microphone-to-headphone device.
 
-Every method, classical or learned, shares the same STFT front-end (512-point Hann window, 128 hop, 32 Bark bands), the same per-band gain output and the same evaluation harness. Only the gain estimator changes, so a score difference comes from the estimator alone.
+**Team:** A. Rohit Daniel, Simhaa T. T., Vijayaraghavan A.  
+**Supervisor:** Dr. G. R. Venkatakrishnan.
 
+**Phase I** (this repository) focuses on the software system and its evaluation. **Phase II** extends the same model to an embedded device for live microphone-to-headphone noise cancellation.
+
+Every method, classical or learned, shares the same STFT front-end (512-point Hann window, 128 hop, 32 Bark bands), the same per-band gain output, and the same evaluation harness. Only the gain estimator changes, ensuring that score differences come from the estimator alone.
 ## Results
 
 **VoiceBank-DEMAND test set, 824 clips** (speakers and noise types unseen in training):
