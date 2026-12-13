@@ -10,7 +10,7 @@ multi-page frontend. Nothing leaves the machine.
 ## Run
 
 ```
-pip install flask          # everything else is already in requirements.txt
+pip install -r requirements.txt   # includes flask
 python web_demo/app.py
 ```
 

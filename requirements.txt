@@ -9,11 +9,17 @@ tqdm>=4.65
 
 # Deep learning
 torch>=2.1
+# CPU-only torch (smaller download, e.g. on a laptop or Raspberry Pi):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Web app (web_demo/app.py)
+flask>=3.0
 # torchaudio  # install matching your torch/CUDA build
 
 # Metrics (full suite; some need compilation and may lack wheels on very new Python)
 pystoi>=0.4
-pesq>=0.0.4            # PESQ; needs a C build. No wheel on Python 3.14 -> optional locally.
+# pesq>=0.0.4          # PESQ; needs a C compiler and has no wheel on Python 3.14.
+#                      # Optional: `pip install pesq` where it builds (e.g. Kaggle). PESQ reports null without it.
 torchmetrics>=1.2     # audio metrics (SI-SDR etc.)
 onnxruntime>=1.16     # DNSMOS ONNX model + edge export/quantization profiling
 faster-whisper>=1.0   # ASR for differential WER (src/eval/asr.py)

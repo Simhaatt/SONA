@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +43,7 @@ class PreferenceMemory:
             scene=scene_key,
             mode=mode.lower(),
             settings=settings,
-            updated_at=datetime.now(UTC).isoformat(timespec="seconds"),
+            updated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         )
         data = self._read()
         data[scene_key] = _record_to_dict(record)
